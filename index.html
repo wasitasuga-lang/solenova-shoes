@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fdf6e3">
+
+    <!--=============== FAVICON ===============-->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C5 15.2 1.5 11.6 1.5 7.4 1.5 4.3 3.9 2 6.9 2c2.1 0 4 1.2 5.1 3 1.1-1.8 3-3 5.1-3 3 0 5.4 2.3 5.4 5.4 0 4.2-3.5 7.8-10.5 13.6z' fill='%236cbf2a' stroke='%232f9a3a' stroke-width='1.6'/%3E%3C/svg%3E">
+
+    <!--=============== FONTS (Thai) ===============-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!--=============== PRELOAD รูปหน้าแรก ===============-->
+    <link rel="preload" as="image" href="assets/img/opt/perfil-cutout-800.webp"
+          imagesrcset="assets/img/opt/perfil-cutout-800.webp 800w, assets/img/opt/perfil-cutout-1200.webp 1200w"
+          imagesizes="(min-width: 1150px) 360px, (min-width: 900px) 32vw, 72vw" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/opt/mochikids-logo-round.webp">
+
+    <!--=============== ICONS (โหลดแบบไม่บล็อกหน้าเว็บ) ===============-->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet' media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/brands.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/brands.min.css">
+    </noscript>
+
+    <!--=============== SWIPER CSS ===============-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="assets/css/mochi.css">
+
+    <title>ทำความรู้จักคุณเพลง</title>
+
+    <!--=============== SHARE PREVIEW (LINE / Facebook / Messenger) ===============-->
+    <meta name="description" content="สวัสดี, ฉันคือ ไพลิน เปรมวิวัฒน์ (เพลง) Marketing Specialist ที่ RATEUP SERVICES COMPANY LIMITED">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portfoliopleng.netlify.app/">
+    <meta property="og:title" content="ทำความรู้จักคุณเพลง">
+    <meta property="og:description" content="สวัสดี, ฉันคือ ไพลิน เปรมวิวัฒน์ (เพลง) Marketing Specialist ที่ RATEUP SERVICES COMPANY LIMITED">
+    <meta property="og:image" content="https://portfoliopleng.netlify.app/assets/img/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://portfoliopleng.netlify.app/assets/img/og-preview.jpg">
+</head>
+<body>
+    <!--=============== CRAYON DEFS (filters, patterns, doodles) ===============-->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- เส้นสีเทียน: ขอบสั่นแบบวาดมือ + เนื้อเม็ดสี -->
+            <filter id="crayon" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="wobble"/>
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="9" result="jitter"/>
+                <feDisplacementMap in="w1" in2="jitter" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+                <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="13" result="grain"/>
+                <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.3" result="mask"/>
+                <feComposite in="shape" in2="mask" operator="in"/>
+            </filter>
+            <!-- ตัวอักษรสีเทียน (เนื้อสีเบาลงให้อ่านง่าย) -->
+            <filter id="crayon-text" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="1" seed="5" result="jitter"/>
+                <feDisplacementMap in="SourceGraphic" in2="jitter" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+                <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="21" result="grain"/>
+                <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 2.25" result="mask"/>
+                <feComposite in="shape" in2="mask" operator="in"/>
+            </filter>
+
+            <pattern id="hatch-green" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-35)">
+                <rect width="7" height="7" style="fill:var(--green)"/><rect width="2.2" height="7" fill="#fff" opacity=".2"/>
+            </pattern>
+            <pattern id="hatch-lime" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-35)">
+                <rect width="7" height="7" style="fill:var(--lime)"/><rect width="2.2" height="7" fill="#fff" opacity=".25"/>
+            </pattern>
+            <pattern id="hatch-yellow" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-35)">
+                <rect width="7" height="7" style="fill:var(--yellow)"/><rect width="2.2" height="7" fill="#fff" opacity=".3"/>
+            </pattern>
+
+            <symbol id="d-blob" viewBox="0 0 300 200">
+                <path d="M38 186C6 184-4 142 24 126 2 98 28 56 62 70 60 28 112 12 136 46 152 6 210 10 216 52 246 32 290 54 278 96 304 112 298 174 262 186Z" style="fill:var(--blob, url(#hatch-green))"/>
+                <path d="M60 150C70 120 100 110 128 118M150 70c22-8 40 0 50 16" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="d-cloud" viewBox="0 0 124 72">
+                <path d="M30 64C12 64 6 46 20 39 16 23 35 14 47 24 51 8 77 6 83 22c11-9 30-2 26 14 15 3 14 26-2 28Z" style="fill:var(--cloud-fill, var(--card))" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="d-sun" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="25" fill="url(#hatch-yellow)" stroke="#f2a900" stroke-width="3.5"/>
+                <g stroke="#ffc21c" stroke-width="6.5" stroke-linecap="round">
+                    <path d="M60 6v16M60 98v16M6 60h16M98 60h16M22 22l11 11M87 87l11 11M98 22 87 33M33 87 22 98"/>
+                </g>
+            </symbol>
+            <!-- พระจันทร์เสี้ยว (แสดงแทนดวงอาทิตย์ตอนโหมดกลางคืน) -->
+            <symbol id="d-moon" viewBox="0 0 120 120">
+                <path d="M58.4 28A34 34 0 1 0 90.1 73.3 28 28 0 0 1 58.4 28Z" fill="url(#hatch-yellow)" stroke="#f2a900" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M32 59q4 4 8 0" fill="none" stroke="#7a4a2a" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="35" cy="69" r="3.6" fill="#f59a9a" opacity=".85"/>
+                <path transform="translate(88 14) scale(.75)" d="M12 1c1 7.5 3.5 10 11 11-7.5 1-10 3.5-11 11-1-7.5-3.5-10-11-11 7.5-1 10-3.5 11-11z" fill="#ffd23f"/>
+                <path transform="translate(100 44) scale(.5)" d="M12 1c1 7.5 3.5 10 11 11-7.5 1-10 3.5-11 11-1-7.5-3.5-10-11-11 7.5-1 10-3.5 11-11z" fill="#fff6cf"/>
+                <circle cx="104" cy="88" r="2.6" fill="#ffd23f"/>
+            </symbol>
+            <symbol id="d-heart" viewBox="0 0 24 22">
+                <path d="M12 20.5C5.5 15 2 11.2 2 7.2 2 4.3 4.3 2 7.1 2c2 0 3.8 1.1 4.9 2.9C13.1 3.1 14.9 2 16.9 2 19.7 2 22 4.3 22 7.2c0 4-3.5 7.8-10 13.3z" style="fill:var(--heart-fill, none)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="d-spark" viewBox="0 0 32 32">
+                <g stroke="currentColor" stroke-width="3.8" stroke-linecap="round" fill="none"><path d="M7 27 3 15"/><path d="M16 23V4"/><path d="m25 27 4-12"/></g>
+            </symbol>
+            <symbol id="d-star" viewBox="0 0 24 24">
+                <path d="M12 1c1 7.5 3.5 10 11 11-7.5 1-10 3.5-11 11-1-7.5-3.5-10-11-11 7.5-1 10-3.5 11-11z" fill="currentColor"/>
+            </symbol>
+            <symbol id="d-daisy" viewBox="0 0 40 40">
+                <g fill="#fffdf6" stroke="#dccaa5" stroke-width="1.3">
+                    <ellipse cx="20" cy="9.5" rx="5.6" ry="8"/>
+                    <ellipse cx="20" cy="9.5" rx="5.6" ry="8" transform="rotate(72 20 20)"/>
+                    <ellipse cx="20" cy="9.5" rx="5.6" ry="8" transform="rotate(144 20 20)"/>
+                    <ellipse cx="20" cy="9.5" rx="5.6" ry="8" transform="rotate(216 20 20)"/>
+                    <ellipse cx="20" cy="9.5" rx="5.6" ry="8" transform="rotate(288 20 20)"/>
+                </g>
+                <circle cx="20" cy="20" r="5.5" fill="#ffc21c" stroke="#f2a900" stroke-width="1.3"/>
+            </symbol>
+            <symbol id="d-grass" viewBox="0 0 40 24">
+                <path d="M4 23c2-6 2-11 0-17M9 23c2-6 5-10 9-13M17 23c0-7 2-13 6-18M24 23c2-5 5-8 9-10M31 23c1-4 3-7 6-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="d-scribble" viewBox="0 0 320 46">
+                <path d="M6 32C50 22 94 27 134 25" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M186 25c40 2 84 8 128 2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path transform="translate(141 4) scale(1.55)" d="M12 20.5C5.5 15 2 11.2 2 7.2 2 4.3 4.3 2 7.1 2c2 0 3.8 1.1 4.9 2.9C13.1 3.1 14.9 2 16.9 2 19.7 2 22 4.3 22 7.2c0 4-3.5 7.8-10 13.3z" fill="none" style="stroke:var(--leaf)" stroke-width="2.4" stroke-linejoin="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- มือถือ/จอสัมผัส: เปลี่ยน filter สีเทียนเป็นเวอร์ชันเบา (noise ชั้นเดียว แทน 3 ชั้น)
+         ทำก่อนวาดหน้าจอครั้งแรก หน้าตายังเป็นสีเทียนแต่คำนวณเร็วขึ้นหลายเท่า -->
+    <script>
+    (function(){
+        if (!matchMedia('(max-width: 899px), (pointer: coarse)').matches) return
+        var lite = function(scale, freq, seed){
+            return '<feTurbulence type="fractalNoise" baseFrequency="' + freq + '" numOctaves="1" seed="' + seed + '" result="n"/>' +
+                   '<feDisplacementMap in="SourceGraphic" in2="n" scale="' + scale + '" xChannelSelector="R" yChannelSelector="G" result="shape"/>' +
+                   '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.3" result="mask"/>' +
+                   '<feComposite in="shape" in2="mask" operator="in"/>'
+        }
+        var c = document.getElementById('crayon'), t = document.getElementById('crayon-text')
+        if (c) c.innerHTML = lite(3, 0.5, 7)
+        if (t) t.innerHTML = lite(1.6, 0.65, 5)
+        document.documentElement.classList.add('lite-fx')
+    })()
+    </script>
+
+    <!--=============== PRELOADER ===============-->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader__logo"></div>
+        <div class="preloader__bar"><span></span></div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!--=============== HEADER ===============-->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#home" class="nav__logo wordmark" aria-label="MochiKids กลับขึ้นด้านบน">
+                <img class="nav__logo-badge" src="assets/img/opt/mochikids-logo-round.webp" alt="" width="1254" height="1254">
+                <span><span class="w-mochi">Mochi</span><span class="w-k">K</span><span class="w-ids">ids</span></span>
+            </a>
+
+            <div class="nav__menu crayon">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#home" class="nav__link active-link" aria-label="หน้าแรก">
+                            <i class='bx bx-home-alt nav__icon'></i><span class="nav__name">หน้าแรก</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#about" class="nav__link" aria-label="เกี่ยวกับฉัน">
+                            <i class='bx bx-user nav__icon'></i><span class="nav__name">เกี่ยวกับฉัน</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#skills" class="nav__link" aria-label="ประสบการณ์">
+                            <i class='bx bx-book nav__icon'></i><span class="nav__name">ประสบการณ์</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#work" class="nav__link" aria-label="ผลงาน">
+                            <i class='bx bx-briefcase-alt-2 nav__icon'></i><span class="nav__name">ผลงาน</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#contact" class="nav__link" aria-label="ติดต่อ">
+                            <i class='bx bx-message-square-detail nav__icon'></i><span class="nav__name">ติดต่อ</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Theme change button -->
+            <button type="button" class="change-theme crayon" id="theme-button" title="สลับโหมดกลางวัน/กลางคืน" aria-label="สลับโหมดกลางวัน/กลางคืน"><i class='bx bx-sun' id="theme-icon"></i></button>
+        </nav>
+    </header>
+
+    <!--=============== MAIN ===============-->
+    <main class="main">
+        <!--=============== HOME ===============-->
+        <section class="home section" id="home">
+            <div class="home__deco" aria-hidden="true">
+                <svg class="doodle deco-blob--tl" viewBox="0 0 300 200"><use href="#d-blob"/></svg>
+                <svg class="doodle deco-blob--tr" viewBox="0 0 300 200"><use href="#d-blob"/></svg>
+                <svg class="doodle doodle--spin deco-sun only-day" viewBox="0 0 120 120"><use href="#d-sun"/></svg>
+                <svg class="doodle doodle--bob deco-sun deco-moon only-night" viewBox="0 0 120 120"><use href="#d-moon"/></svg>
+                <svg class="doodle doodle--float deco-cloud--1" viewBox="0 0 124 72"><use href="#d-cloud"/></svg>
+                <svg class="doodle doodle--float-2 deco-cloud--2" viewBox="0 0 124 72"><use href="#d-cloud"/></svg>
+                <svg class="doodle doodle--bob deco-heart--1" viewBox="0 0 24 22"><use href="#d-heart"/></svg>
+                <svg class="doodle doodle--bob deco-heart--2" viewBox="0 0 24 22"><use href="#d-heart"/></svg>
+                <svg class="doodle deco-spark--1" viewBox="0 0 32 32"><use href="#d-spark"/></svg>
+                <svg class="doodle deco-spark--2" viewBox="0 0 32 32"><use href="#d-spark"/></svg>
+            </div>
+
+            <div class="home__container container grid">
+                <div class="home__data">
+                    <span class="home__greeting crayon hatch-cream">สวัสดี, ฉันคือ <span class="wave">👋</span></span>
+                    <h1 class="home__name crayon-text">ไพลิน <span class="name-last">เปรมวิวัฒน์</span></h1>
+                    <svg class="home__underline" viewBox="0 0 320 46" aria-hidden="true"><use href="#d-scribble"/></svg>
+                    <h3 class="home__education">
+                        <span class="typing" id="typing"
+                              data-words='["เจ้าหน้าที่ธุรกรรมทางการเงิน","Marketing Specialist","นักสื่อสารและการขาย"]'>เจ้าหน้าที่ธุรกรรมทางการเงิน</span><span class="typing__caret"></span>
+                    </h3>
+                    <p class="home__role">Marketing Specialist · <b>SOLENOVA-SHOES</b></p>
+
+                    <div class="home__buttons">
+                        <a href="#about" class="button button--glow crayon">เกี่ยวกับฉัน <i class='bx bx-right-arrow-alt'></i></a>
+                        <a href="#work" class="button button--ghost crayon">ดูผลงาน</a>
+                    </div>
+
+                    <div class="home__social">
+                        <a href="https://line.me/ti/p/cN5cF4KgTP" target="_blank" rel="noopener" class="home__social-link crayon" aria-label="LINE">
+                            <i class='fa-brands fa-line'></i>
+                        </a>
+                        <a href="mailto:plengpailin@gmail.com" class="home__social-link crayon" aria-label="Email">
+                            <i class='bx bx-envelope'></i>
+                        </a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="home__social-link crayon" aria-label="LinkedIn">
+                            <i class='bx bxl-linkedin-square'></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="home__visual">
+                    <div class="home__frame crayon"></div>
+                    <div class="home__photo">
+                        <img src="assets/img/opt/perfil-cutout-800.webp"
+                             srcset="assets/img/opt/perfil-cutout-800.webp 800w, assets/img/opt/perfil-cutout-1200.webp 1200w"
+                             sizes="(min-width: 1150px) 360px, (min-width: 900px) 32vw, 72vw"
+                             width="800" height="1068" alt="ไพลิน เปรมวิวัฒน์" class="home__img"
+                             fetchpriority="high" decoding="async">
+                    </div>
+
+                    <div class="home__badge home__badge--1 crayon">
+                        <i class='bx bxs-trophy'></i>
+                        <div><b>SME แห่งชาติ</b><small>ปี 2566</small></div>
+                    </div>
+                    <div class="home__badge home__badge--2 crayon">
+                        <i class='bx bxs-star'></i>
+                        <div><b>6+ ปี</b><small>ประสบการณ์</small></div>
+                    </div>
+                    <div class="home__badge home__badge--3 crayon">
+                        <i class='bx bxs-shopping-bag'></i>
+                        <div><b>1000+</b><small>ออเดอร์/วัน</small></div>
+                    </div>
+
+                    <figure class="home__logo-card tape">
+                        <img loading="lazy" decoding="async" src="assets/img/opt/mochikids-logo.webp" alt="โลโก้ MochiKids" width="1254" height="1254">
+                        <figcaption>MochiKids ♥</figcaption>
+                    </figure>
+                </div>
+
+                <a href="#about" class="home__scroll">
+                    <i class='bx bx-mouse home__scroll-icon'></i>
+                    <span class="home__scroll-name">เลื่อนลง</span>
+                </a>
+            </div>
+
+            <div class="home__ground" aria-hidden="true">
+                <svg class="ground-hill" viewBox="0 0 1440 110" preserveAspectRatio="none">
+                    <path d="M0 52C180 18 340 26 520 46c190 22 360-22 540-14 170 8 280 34 380 20V110H0Z" fill="url(#hatch-lime)"/>
+                    <path d="M0 52C180 18 340 26 520 46c190 22 360-22 540-14 170 8 280 34 380 20" fill="none" style="stroke:var(--leaf)" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <svg class="ground-daisy" style="left:7%;bottom:30px" viewBox="0 0 40 40"><use href="#d-daisy"/></svg>
+                <svg class="ground-grass" style="left:12%;bottom:44px" viewBox="0 0 40 24"><use href="#d-grass"/></svg>
+                <svg class="ground-daisy" style="left:31%;bottom:42px;width:26px" viewBox="0 0 40 40"><use href="#d-daisy"/></svg>
+                <svg class="ground-grass" style="left:46%;bottom:52px" viewBox="0 0 40 24"><use href="#d-grass"/></svg>
+                <svg class="ground-daisy" style="left:63%;bottom:46px" viewBox="0 0 40 40"><use href="#d-daisy"/></svg>
+                <svg class="ground-grass" style="left:78%;bottom:50px" viewBox="0 0 40 24"><use href="#d-grass"/></svg>
+                <svg class="ground-daisy" style="left:88%;bottom:34px;width:28px" viewBox="0 0 40 40"><use href="#d-daisy"/></svg>
+            </div>
+        </section>
+
+        <!--=============== MARQUEE ===============-->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee__track">
+                <span>Marketing</span><i>♥</i>
+                <span>ธุรกรรมทางการเงิน</span><i>✿</i>
+                <span>Communication</span><i>♥</i>
+                <span>Customer Care</span><i>✿</i>
+                <span>Branding</span><i>♥</i>
+                <span>Sales Strategy</span><i>✿</i>
+                <span>Marketing</span><i>♥</i>
+                <span>ธุรกรรมทางการเงิน</span><i>✿</i>
+                <span>Communication</span><i>♥</i>
+                <span>Customer Care</span><i>✿</i>
+                <span>Branding</span><i>♥</i>
+                <span>Sales Strategy</span><i>✿</i>
+            </div>
+        </div>
+
+        <!--=============== ABOUT ===============-->
+        <section class="about section" id="about">
+            <svg class="doodle doodle--float deco-a" viewBox="0 0 124 72" aria-hidden="true"><use href="#d-cloud"/></svg>
+            <svg class="doodle deco-b" viewBox="0 0 32 32" aria-hidden="true"><use href="#d-spark"/></svg>
+
+            <span class="section__subtitle">แนะนำตัว</span>
+            <h2 class="section__title crayon-text">เกี่ยวกับฉัน</h2>
+
+            <div class="about__container container grid">
+                <figure class="about__frame tape">
+                    <img loading="lazy" decoding="async" src="assets/img/opt/about.webp" alt="ไพลิน เปรมวิวัฒน์" class="about__img">
+                    <figcaption>เพลง ♥</figcaption>
+                    <svg class="doodle doodle--bob" viewBox="0 0 24 22" aria-hidden="true"><use href="#d-heart"/></svg>
+                </figure>
+
+                <div class="about__data">
+                    <div class="about__info">
+                        <div class="about__box crayon">
+                            <i class='bx bx-award about__icon'></i>
+                            <h3 class="about__title">ประสบการณ์</h3>
+                            <span class="about__subtitle"><b class="counter" data-target="6">0</b> ปีการทำงาน</span>
+                        </div>
+
+                        <div class="about__box crayon">
+                            <i class='bx bx-briefcase-alt about__icon'></i>
+                            <h3 class="about__title">เสร็จสิ้น</h3>
+                            <span class="about__subtitle"><b class="counter" data-target="18" data-suffix="+">0</b> โครงการ</span>
+                        </div>
+
+                        <div class="about__box crayon">
+                            <i class='bx bx-support about__icon'></i>
+                            <h3 class="about__title">บริการ</h3>
+                            <span class="about__subtitle"><b>08:30 - 20:30</b></span>
+                        </div>
+                    </div>
+
+                    <ul class="about__list">
+                        <li><i class='bx bx-id-card'></i><span class="about__label">ชื่อ-สกุล</span><span>นางสาว ไพลิน เปรมวิวัฒน์</span></li>
+                        <li><i class='bx bx-heart'></i><span class="about__label">ชื่อเล่น</span><span>เพลง</span></li>
+                        <li><i class='bx bx-cake'></i><span class="about__label">อายุ</span><span>32 ปี</span></li>
+                        <li><i class='bx bxs-graduation'></i><span class="about__label">การศึกษา</span><span>Business Administration (BBA) มหาวิทยาลัยสงขลานครินทร์</span></li>
+                        <li><i class='bx bx-buildings'></i><span class="about__label">การทำงาน</span><span>RATEUP SERVICES COMPANY LIMITED</span></li>
+                        <li><i class='bx bx-badge-check'></i><span class="about__label">ตำแหน่งงาน</span><span>Marketing Specialist</span></li>
+                    </ul>
+
+                    <a href="#contact" class="button button--glow crayon">ติดต่อฉัน <i class='bx bx-send'></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!--=============== SKILLS ===============-->
+        <section class="skills section" id="skills">
+            <svg class="doodle doodle--bob deco-a" viewBox="0 0 24 22" aria-hidden="true"><use href="#d-heart"/></svg>
+            <svg class="doodle doodle--float deco-b" viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star"/></svg>
+
+            <span class="section__subtitle">ประสบการณ์</span>
+            <h2 class="section__title crayon-text">ประสบการณ์ของฉัน</h2>
+
+            <div class="skills__container container grid">
+                <div class="skills__content paper-card crayon">
+                    <div class="skills__head">
+                        <i class='bx bx-wallet skills__head-icon'></i>
+                        <h3 class="skills__title">ฝ่ายธุรกรรมการเงิน</h3>
+                    </div>
+
+                    <div class="skills__box">
+                        <div class="skills__group">
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">การพูดคุย</h3>
+                                    <span class="skills__level">ขั้นสูง</span>
+                                </div>
+                            </div>
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">การสื่อสาร</h3>
+                                    <span class="skills__level">ขั้นสูง</span>
+                                </div>
+                            </div>
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">เทคโนโลยี</h3>
+                                    <span class="skills__level">ปานกลาง</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skills__group">
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">ความเร็วในการตอบ</h3>
+                                    <span class="skills__level">ปานกลาง</span>
+                                </div>
+                            </div>
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">ความรัดกุมและแม่นยำ</h3>
+                                    <span class="skills__level">ขั้นสูง</span>
+                                </div>
+                            </div>
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">บริการหลังการขาย</h3>
+                                    <span class="skills__level">ปานกลาง</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills__content paper-card crayon">
+                    <div class="skills__head">
+                        <i class='bx bx-cog skills__head-icon'></i>
+                        <h3 class="skills__title">ผู้ดูแลระบบ</h3>
+                    </div>
+
+                    <div class="skills__box">
+                        <div class="skills__group">
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">การเข้าใจระบบ</h3>
+                                    <span class="skills__level">ขั้นสูง</span>
+                                </div>
+                            </div>
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">การสร้างเครดิต</h3>
+                                    <span class="skills__level">ขั้นสูง</span>
+                                </div>
+                            </div>
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">การดูแล</h3>
+                                    <span class="skills__level">ขั้นสูง</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skills__group">
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">ความไวในการตอบสนอง</h3>
+                                    <span class="skills__level">ขั้นสูง</span>
+                                </div>
+                            </div>
+                            <div class="skills__data">
+                                <i class='bx bxs-badge-check'></i>
+                                <div>
+                                    <h3 class="skills__name">ความรัดกุมและแม่นยำ</h3>
+                                    <span class="skills__level">ขั้นสูง</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--=============== SERVICES ===============-->
+        <section class="services section" id="services">
+            <svg class="doodle doodle--spin deco-a only-day" viewBox="0 0 120 120" aria-hidden="true"><use href="#d-sun"/></svg>
+            <svg class="doodle doodle--bob deco-a deco-moon only-night" viewBox="0 0 120 120" aria-hidden="true"><use href="#d-moon"/></svg>
+
+            <span class="section__subtitle">บริการของฉัน</span>
+            <h2 class="section__title crayon-text">อะไรที่ฉันให้บริการ</h2>
+
+            <div class="services__container container grid">
+                <div class="services__card crayon">
+                    <i class='bx bx-mobile-alt services__card-icon'></i>
+                    <h3 class="services__title">การออกแบบ <br> แอปพลิเคชัน</h3>
+
+                    <span class="services__button">
+                        ดูเพิ่มเติม <i class='bx bx-right-arrow-alt services__icon'></i>
+                    </span>
+
+                    <div class="services__modal">
+                        <div class="services__modal-content">
+                            <i class='bx bx-x services__modal-close'></i>
+
+                            <h3 class="services__modal-title">การออกแบบ แอปพลิเคชัน</h3>
+                            <p class="services__modal-description">
+                                บริการที่มีประสบการณ์มากกว่า 3 ปี
+                                มอบงานคุณภาพให้กับลูกค้าและบริษัทต่างๆ
+                            </p>
+
+                            <ul class="services__modal-list">
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">เป็นผู้พัฒนาส่วนติดต่อผู้ใช้</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">การพัฒนาเว็บเพจ</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">สร้างปฏิสัมพันธ์ระหว่างองค์ประกอบ UX</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">เป็นผู้วางตำแหน่งแบรนด์ของบริษัท</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">การออกแบบและโมเดลของผลิตภัณฑ์สำหรับบริษัท</p></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="services__card crayon">
+                    <i class='bx bx-palette services__card-icon'></i>
+                    <h3 class="services__title">ออกแบบ <br> UI/UX</h3>
+
+                    <span class="services__button">
+                        ดูเพิ่มเติม <i class='bx bx-right-arrow-alt services__icon'></i>
+                    </span>
+
+                    <div class="services__modal">
+                        <div class="services__modal-content">
+                            <i class='bx bx-x services__modal-close'></i>
+
+                            <h3 class="services__modal-title">Ui/Ux Designer</h3>
+                            <p class="services__modal-description">
+                                บริการที่มีประสบการณ์มากกว่า 3 ปี
+                                มอบงานคุณภาพให้กับลูกค้าและบริษัทต่างๆ
+                            </p>
+
+                            <ul class="services__modal-list">
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">เป็นผู้พัฒนาส่วนติดต่อผู้ใช้</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">การพัฒนาเว็บเพจ</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">สร้างปฏิสัมพันธ์ระหว่างองค์ประกอบ UX</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">เป็นผู้วางตำแหน่งแบรนด์ของบริษัท</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">การออกแบบและโมเดลของผลิตภัณฑ์สำหรับบริษัท</p></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="services__card crayon">
+                    <i class='bx bx-image-alt services__card-icon'></i>
+                    <h3 class="services__title">องค์ประกอบรูปภาพ <br> ออกแบบ</h3>
+
+                    <span class="services__button">
+                        ดูเพิ่มเติม <i class='bx bx-right-arrow-alt services__icon'></i>
+                    </span>
+
+                    <div class="services__modal">
+                        <div class="services__modal-content">
+                            <i class='bx bx-x services__modal-close'></i>
+
+                            <h3 class="services__modal-title">องค์ประกอบรูปภาพ ออกแบบ</h3>
+                            <p class="services__modal-description">
+                                บริการที่มีประสบการณ์มากกว่า 3 ปี
+                                มอบงานคุณภาพให้กับลูกค้าและบริษัทต่างๆ
+                            </p>
+
+                            <ul class="services__modal-list">
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">เป็นผู้พัฒนาส่วนติดต่อผู้ใช้</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">การพัฒนาเว็บเพจ</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">สร้างปฏิสัมพันธ์ระหว่างองค์ประกอบ UX</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">เป็นผู้วางตำแหน่งแบรนด์ของบริษัท</p></li>
+                                <li class="services__modal-item"><i class='bx bx-check services__modal-icon'></i><p class="services__modal-info">การออกแบบและโมเดลของผลิตภัณฑ์สำหรับบริษัท</p></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--=============== WORK ===============-->
+        <section class="work section" id="work">
+            <svg class="doodle doodle--float deco-a" viewBox="0 0 124 72" aria-hidden="true"><use href="#d-cloud"/></svg>
+            <svg class="doodle doodle--bob deco-b" viewBox="0 0 24 22" aria-hidden="true"><use href="#d-heart"/></svg>
+
+            <span class="section__subtitle">ผลงานที่ผ่านมา</span>
+            <h2 class="section__title crayon-text">ผลงานล่าสุด</h2>
+
+            <div class="work__container container grid">
+                <div class="work__card work__card--featured">
+                    <div class="work__media">
+                        <img loading="lazy" decoding="async" src="assets/img/opt/work1-mochikids.webp" alt="MochiKids" class="work__img work__img--left">
+                        <span class="work__tag">Website</span>
+                    </div>
+                    <h3 class="work__title">แพลตฟอร์มเว็บ</h3>
+                    <a href="https://stepvoid.shop/solenova-shoes" target="_blank" rel="noopener" class="work__button">
+                        เข้าสู่ระบบ <i class='bx bx-right-arrow-alt work__icon'></i>
+                    </a>
+                </div>
+
+                <div class="work__card">
+                    <div class="work__media">
+                        <img loading="lazy" decoding="async" src="assets/img/opt/work2.webp" alt="รับรางวัล" class="work__img">
+                        <span class="work__tag">Award</span>
+                    </div>
+                    <h3 class="work__title">รับรางวัล</h3>
+                    <span class="work__button services__button">
+                        ดูเพิ่มเติม <i class='bx bx-right-arrow-alt work__icon'></i>
+                    </span>
+
+                    <div class="services__modal">
+                        <div class="services__modal-content services__modal-content--wide">
+                            <i class='bx bx-x services__modal-close'></i>
+                            <h3 class="services__modal-title">รับรางวัล</h3>
+                            <div class="modal__gallery">
+                                <img data-src="assets/img/opt/work2.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work2.1.webp" alt="รูปผลงาน" decoding="async">
+                            </div>
+                            <p class="services__modal-description">
+                                ทางเรามุ่งเน้นสู่การพัฒนาการตลาดเพื่อเป็นสื่อกลางในการซื้อขายสินค้าให้กับสมาชิกทุกท่าน
+                            </p>
+                            <p class="services__modal-description">
+                                Vantargrove นำเสนอรองเท้าที่มีคุณภาพ ผ่านการคัดสรรอย่างพิถีพิถัน เพื่อให้คุณได้สไตล์ที่ตรงใจ และมั่นใจว่าทุกการซื้อคือการเลือกที่ใส่ใจทั้งตัวเองและโลก
+                            </p>
+                            <p class="services__modal-description">
+                                รับภาพวาดฝีพระหัตถ์ จาก ท่านสมเด็จพระเจ้าน้องนางเธอเจ้าฟ้าจุฬาภรณ์วลัยลักษณ์อัคราชกุมารีในงานประกาศผลรางวัล "สุดยอด SME แห่งชาติ" ประจำปี 2566
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work__card">
+                    <div class="work__media">
+                        <img loading="lazy" decoding="async" src="assets/img/opt/work3.webp" alt="ปฐมนิเทศ" class="work__img">
+                        <span class="work__tag">Speaker</span>
+                    </div>
+                    <h3 class="work__title">ปฐมนิเทศ</h3>
+                    <span class="work__button services__button">
+                        ดูเพิ่มเติม <i class='bx bx-right-arrow-alt work__icon'></i>
+                    </span>
+
+                    <div class="services__modal">
+                        <div class="services__modal-content services__modal-content--wide">
+                            <i class='bx bx-x services__modal-close'></i>
+                            <h3 class="services__modal-title">ปฐมนิเทศ</h3>
+                            <div class="modal__gallery">
+                                <img data-src="assets/img/opt/work3.1.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work3.2.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work3.3.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work3.4.webp" alt="รูปผลงาน" decoding="async">
+                            </div>
+                            <p class="services__modal-description">
+                                ได้ไปปฐมนิเทศให้ความรู้เกี่ยวกับการทำงานในสายงานธุรกรรมทางการเงินให้กับนักศึกษามหาวิทยาลัยสงขลานครินทร์ วิทยาเขตหาดใหญ่ ในหัวข้อ "การทำงานในสายงานธุรกรรมทางการเงิน" และสถานที่ต่างๆ ที่รับเชิญ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work__card">
+                    <div class="work__media">
+                        <img loading="lazy" decoding="async" src="assets/img/opt/work4.webp" alt="ออกรายการที่จีน" class="work__img">
+                        <span class="work__tag">Media</span>
+                    </div>
+                    <h3 class="work__title">ได้รับเชิญไปออกรายการที่จีน</h3>
+                    <span class="work__button services__button">
+                        ดูเพิ่มเติม <i class='bx bx-right-arrow-alt work__icon'></i>
+                    </span>
+
+                    <div class="services__modal">
+                        <div class="services__modal-content services__modal-content--wide">
+                            <i class='bx bx-x services__modal-close'></i>
+                            <h3 class="services__modal-title">ได้รับเชิญไปออกรายการที่จีน</h3>
+                            <div class="modal__gallery">
+                                <img data-src="assets/img/opt/work4.1.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work4.2.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work4.3.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work4.4.webp" alt="รูปผลงาน" decoding="async">
+                            </div>
+                            <p class="services__modal-description">
+                                ได้รับเชิญไปออกรายการที่จีน เพื่อพูดคุยเกี่ยวกับประสบการณ์การทำงานและความสำเร็จของบริษัท Vantargrove ในตลาดรองเท้าออนไลน์ และการเติบโตของธุรกิจในช่วงเวลาที่ผ่านมา
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work__card">
+                    <div class="work__media">
+                        <img loading="lazy" decoding="async" src="assets/img/opt/work5.webp" alt="ประสบการณ์การขาย" class="work__img">
+                        <span class="work__tag">Sales</span>
+                    </div>
+                    <h3 class="work__title">ประสบการณ์การขาย</h3>
+                    <span class="work__button services__button">
+                        ดูเพิ่มเติม <i class='bx bx-right-arrow-alt work__icon'></i>
+                    </span>
+
+                    <div class="services__modal">
+                        <div class="services__modal-content services__modal-content--wide">
+                            <i class='bx bx-x services__modal-close'></i>
+                            <h3 class="services__modal-title">ประสบการณ์การขาย</h3>
+                            <div class="modal__gallery">
+                                <img data-src="assets/img/opt/work5.1.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work5.2.webp" alt="รูปผลงาน" decoding="async">
+                                <img data-src="assets/img/opt/work5.3.webp" alt="รูปผลงาน" decoding="async">
+                            </div>
+                            <p class="services__modal-description">
+                                รู้จักกลยุทธ์การขายที่มีประสิทธิภาพและการสร้างความสัมพันธ์ที่ดีกับลูกค้า เพื่อเพิ่มยอดขายและสร้างความพึงพอใจให้กับลูกค้า สามารถปรับตัวและตอบสนองต่อความต้องการของตลาดได้อย่างรวดเร็ว และมีประสบการณ์ในการจัดการกับสถานการณ์ที่ท้าทายในการขายสินค้าออนไลน์ มีประสบการณ์ขาย 1000+ ออเดอร์ต่อวัน และสามารถนำกลยุทธ์จากการขายมือถือมาปรับใช้กับขายรองเท้าออนไลน์ได้อย่างมีประสิทธิภาพ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--=============== TESTIMONIALS ===============-->
+        <section class="testimonial section" id="testimonial">
+            <svg class="doodle deco-a" viewBox="0 0 32 32" aria-hidden="true"><use href="#d-spark"/></svg>
+
+            <span class="section__subtitle">ความคิดเห็น</span>
+            <h2 class="section__title crayon-text">คำรับรอง</h2>
+
+            <div class="testimonial__container container swiper">
+                <div class="swiper-wrapper">
+                    <div class="testimonial__card crayon swiper-slide">
+                        <i class='bx bxs-quote-alt-right testimonial__quote'></i>
+                        <img loading="lazy" decoding="async" src="assets/img/opt/testimonial1.webp" alt="" class="testimonial__img">
+                        <div class="testimonial__stars">★★★★★</div>
+                        <h3 class="testimonial__name">ดร. นิวัติ แก้วประดับ (อธิการบดี มหาวิทยาลัยสงขลานครินทร์)</h3>
+                        <p class="testimonial__description">
+                            ในฐานะผู้บริหาร ความมั่นใจในระบบหลังบ้านเป็นเรื่องสำคัญมาก ผมขอชื่นชมทีมธุรกรรมที่ปฏิบัติหน้าที่ได้อย่างเข้มแข็ง เป็นฟันเฟืองที่ช่วยให้การดำเนินงานต่างๆ ขององค์กรเป็นไปอย่างราบรื่นและมีประสิทธิภาพ ขอให้รักษามาตรฐานการทำงานที่ยอดเยี่ยมเช่นนี้สืบต่อไปครับ
+                        </p>
+                    </div>
+
+                    <div class="testimonial__card crayon swiper-slide">
+                        <i class='bx bxs-quote-alt-right testimonial__quote'></i>
+                        <img loading="lazy" decoding="async" src="assets/img/opt/testimonial2.webp" alt="" class="testimonial__img">
+                        <div class="testimonial__stars">★★★★★</div>
+                        <h3 class="testimonial__name">คุณป้อม ศิวัตร (ผู้เชี่ยวชาญด้าน Digital Transformation)</h3>
+                        <p class="testimonial__description">
+                            เป็นการจัดการด้านการเงินที่ Smart มากครับ ไม่ใช่แค่ทำงานเสร็จ แต่เป็นการทำงานที่ 'ส่งเสริม' ให้ธุรกิจเดินหน้าต่อได้อย่างไร้รอยต่อ ผมขอชื่นชมในความใส่ใจและความคิดสร้างสรรค์ในการพัฒนาระบบครั้งนี้ครับ
+                        </p>
+                    </div>
+
+                    <div class="testimonial__card crayon swiper-slide">
+                        <i class='bx bxs-quote-alt-right testimonial__quote'></i>
+                        <img loading="lazy" decoding="async" src="assets/img/opt/testimonial3.webp" alt="" class="testimonial__img">
+                        <div class="testimonial__stars">★★★★★</div>
+                        <h3 class="testimonial__name">คุณโอลิเวอร์ กิตติพงษ์ (ผู้เชี่ยวชาญด้านการสร้างแบรนด์และกลยุทธ์ธุรกิจระดับประเทศ)</h3>
+                        <p class="testimonial__description">
+                            ธุรกรรมที่ยอดเยี่ยม คือธุรกรรมที่ทำงานได้เงียบเชียบแต่ทรงพลังที่สุด ผมชื่นชมในการวาง Logic การทำงานของพวกคุณที่ลดความซับซ้อนให้กลายเป็นความสะดวกสบาย นี่คือหัวใจของการทำธุรกิจยุค Digital Economy ครับ ยอดเยี่ยมมาก
+                        </p>
+                    </div>
+                </div>
+
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!--=============== CONTACT ===============-->
+        <section class="contact section" id="contact">
+            <svg class="doodle doodle--bob deco-a" viewBox="0 0 24 22" aria-hidden="true"><use href="#d-heart"/></svg>
+            <svg class="doodle doodle--float-2 deco-b" viewBox="0 0 124 72" aria-hidden="true"><use href="#d-cloud"/></svg>
+
+            <span class="section__subtitle">ติดต่อ</span>
+            <h2 class="section__title crayon-text">ช่องทางติดต่อ</h2>
+
+            <div class="contact__container container grid">
+                <div class="contact__content">
+                    <h3 class="contact__title">Talk to me 💬</h3>
+
+                    <div class="contact__info">
+                        <div class="contact__card crayon">
+                            <span class="contact__card-badge"><i class='bx bx-mail-send contact__card-icon'></i></span>
+                            <h3 class="contact__card-title">Email</h3>
+                            <span class="contact__card-data">plengpailin@gmail.com</span>
+                            <a href="mailto:plengpailin@gmail.com" class="contact__button">
+                                ติดต่อ <i class='bx bx-right-arrow-alt contact__button-icon'></i>
+                            </a>
+                        </div>
+
+                        <div class="contact__card crayon">
+                            <span class="contact__card-badge contact__card-badge--line"><i class='fa-brands fa-line contact__card-icon'></i></span>
+                            <h3 class="contact__card-title">LINE</h3>
+                            <span class="contact__card-data">@plengpailin9</span>
+                            <a href="https://line.me/ti/p/cN5cF4KgTP" target="_blank" rel="noopener" class="contact__button">
+                                ติดต่อ <i class='bx bx-right-arrow-alt contact__button-icon'></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact__content">
+                    <h3 class="contact__title">เขียนโครงการของคุณมาให้ฉัน</h3>
+
+                    <form action="" class="contact__form" id="contact-form">
+                        <div class="contact__form-div">
+                            <label class="contact__form-tag" for="cf-name">ชื่อ</label>
+                            <input type="text" id="cf-name" name="name" placeholder="ใส่ชื่อของคุณ" class="contact__form-input" required>
+                        </div>
+
+                        <div class="contact__form-div">
+                            <label class="contact__form-tag" for="cf-email">อีเมล</label>
+                            <input type="email" id="cf-email" name="email" placeholder="ใส่อีเมลของคุณ" class="contact__form-input" required>
+                        </div>
+
+                        <div class="contact__form-div contact__form-area">
+                            <label class="contact__form-tag" for="cf-project">โครงการ</label>
+                            <textarea id="cf-project" name="project" cols="30" rows="10" placeholder="ใส่รายละเอียดโครงการของคุณ" class="contact__form-input" required></textarea>
+                        </div>
+
+                        <button class="button button--glow crayon" type="submit">ส่งข้อความ <i class='bx bx-paper-plane'></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--=============== FOOTER ===============-->
+    <footer class="footer">
+        <svg class="footer__hill" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 44C160 14 330 10 520 30c200 22 380-20 560-12 160 7 270 22 360 14V80H0Z" fill="url(#hatch-lime)"/>
+        </svg>
+        <svg class="doodle footer-grass" style="left:6%;top:30px" viewBox="0 0 40 24" aria-hidden="true"><use href="#d-grass"/></svg>
+        <svg class="doodle footer-daisy" style="left:14%;top:52px" viewBox="0 0 40 40" aria-hidden="true"><use href="#d-daisy"/></svg>
+        <svg class="doodle footer-daisy" style="right:10%;top:40px;width:28px" viewBox="0 0 40 40" aria-hidden="true"><use href="#d-daisy"/></svg>
+        <svg class="doodle footer-grass" style="right:18%;top:30px" viewBox="0 0 40 24" aria-hidden="true"><use href="#d-grass"/></svg>
+
+        <div class="footer__container container">
+            <figure class="footer__logo tape tape--yellow">
+                <img src="assets/img/opt/mochikids-logo.webp" alt="โลโก้ MochiKids" width="1254" height="1254" loading="lazy" decoding="async">
+                <figcaption>MochiKids</figcaption>
+            </figure>
+            <h2 class="footer__title wordmark crayon-text"><span class="w-mochi">Mochi</span><span class="w-k">K</span><span class="w-ids">ids</span></h2>
+
+            <ul class="footer__list">
+                <li><a href="#about" class="footer__link">เกี่ยวกับฉัน</a></li>
+                <li><a href="#work" class="footer__link">โครงการ</a></li>
+                <li><a href="#testimonial" class="footer__link">คำรับรอง</a></li>
+            </ul>
+
+            <span class="footer__copy">
+                &#169; <span id="year">2026</span> ไพลิน เปรมวิวัฒน์ · Made with <span class="heart">♥</span>
+            </span>
+        </div>
+    </footer>
+
+    <!--=============== BACK TO TOP ===============-->
+    <a href="#home" class="back-top crayon" id="back-top" aria-label="กลับขึ้นด้านบน">
+        <i class='bx bx-up-arrow-alt'></i>
+    </a>
+
+    <!--=============== TOAST ===============-->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!--=============== SWIPER JS ===============-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+
+    <!--=============== MAIN JS ===============-->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
