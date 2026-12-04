@@ -213,16 +213,17 @@ body.dark-theme .button--glow{color:#3a2716}
 .nav{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:1rem}
 
 .nav__logo{display:inline-flex;align-items:center;gap:.6rem;font-size:1.45rem}
-/* โลโก้วงกลม MochiKids (มีขอบเขียว-เหลืองในตัวอยู่แล้ว) */
+/* โลโก้ SOLENOVA-SHOES */
 .nav__logo-badge{
-    width:54px;height:54px;flex:none;
-    border-radius:50%;
-    object-fit:cover;
-    background:#fffdf7;
-    box-shadow:0 6px 14px -6px rgba(90,60,30,.45);
+    width:76px;height:54px;flex:none;
+    border-radius:0;
+    object-fit:contain;
+    background:transparent;
+    box-shadow:none;
     transition:transform .4s cubic-bezier(.34,1.56,.64,1);
 }
-.nav__logo:hover .nav__logo-badge{transform:rotate(-12deg) scale(1.06)}
+.nav__logo:hover .nav__logo-badge{transform:scale(1.06)}
+.nav__brand-name{font-size:clamp(.88rem, 1.5vw, 1.18rem); letter-spacing:.025em; color:var(--green);}
 
 .nav__menu{
     position:fixed;
@@ -965,8 +966,8 @@ body.dark-theme .contact__card-badge--line{background:var(--green-tint)}
     margin-top:-4.5rem;
     transition:rotate .4s cubic-bezier(.34,1.56,.64,1);
 }
-.footer__logo img{border-radius:3px}
-.footer__logo figcaption{font-family:var(--font-display);font-size:.65rem;font-weight:600;color:#7a6250;padding:.15rem 0 .25rem}
+.footer__logo img{display:block;width:100%;height:auto;object-fit:contain;border-radius:3px}
+.footer__logo figcaption{font-family:var(--font-display);font-size:.65rem;font-weight:700;letter-spacing:.04em;color:#252525;padding:.15rem 0 .25rem;text-align:center}
 .footer__logo:hover{rotate:3deg}
 .footer__title{font-size:clamp(2.2rem, 7vw, 3.2rem);line-height:1.1}
 .footer__list{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.75rem}
